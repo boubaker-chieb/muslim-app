@@ -1,27 +1,39 @@
-// Export all components for easy importing
+// Export all components organized by screen/feature
 
 // Home Screen Components
-export { default as HomeHeader } from './HomeHeader';
-export { default as NextPrayerCard } from './NextPrayerCard';
-export { default as PrayerTimesPreview } from './PrayerTimesPreview';
-export { default as FeatureCard } from './FeatureCard';
-export { default as IslamicQuote } from './IslamicQuote';
+export {
+  HomeHeader,
+  NextPrayerCard,
+  PrayerTimesPreview,
+  FeatureCard,
+  IslamicQuote
+} from './home';
 
 // Prayer Times Screen Components
-export { default as PrayerCard } from './PrayerCard';
-export { default as LocationInfo } from './LocationInfo';
-export { default as DateNavigation } from './DateNavigation';
-export { default as LoadingScreen } from './LoadingScreen';
+export {
+  PrayerCard,
+  LocationInfo,
+  DateNavigation
+} from './prayer-times';
 
 // Qibla Screen Components
-export { default as QiblaHeader } from './QiblaHeader';
-export { default as CompassRose } from './CompassRose';
-export { default as CalibrationButton } from './CalibrationButton';
-export { default as QiblaInstructions } from './QiblaInstructions';
+export {
+  QiblaHeader,
+  CompassRose,
+  CalibrationButton,
+  QiblaInstructions
+} from './qibla';
 
 // Quran Screen Components
-export { default as QuranTabButton } from './QuranTabButton';
-export { default as SurahCard } from './SurahCard';
-export { default as QuranSearchBar } from './QuranSearchBar';
-export { default as JuzCard } from './JuzCard';
-export { default as PageCard } from './PageCard';
+export {
+  QuranTabButton,
+  SurahCard,
+  QuranSearchBar,
+  JuzCard,
+  PageCard
+} from './quran';
+
+// Shared Components
+export {
+  LoadingScreen
+} from './shared';

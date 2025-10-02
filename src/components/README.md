@@ -1,50 +1,72 @@
-# Components
+# Components Organization
 
-This folder contains reusable UI components for the Muslim App.
+This directory contains all React Native components organized by screen/feature for better maintainability and development experience.
 
-## Component Structure
+## Folder Structure
 
-### HomeHeader
-- **Purpose**: Displays Islamic greeting, dates (Arabic & Hijri), and current time
-- **Props**: `greeting`, `dateArabic`, `dateHijri`, `currentTime`
-- **Features**: Gradient background, responsive text, live time display
+```
+src/components/
+├── home/                 # HomeScreen components
+├── prayer-times/         # PrayerTimesScreen components  
+├── qibla/               # QiblaScreen components
+├── quran/               # QuranScreen components
+├── shared/              # Shared/common components
+└── index.js             # Main exports file
+```
 
-### NextPrayerCard  
-- **Purpose**: Shows the next upcoming prayer with countdown
-- **Props**: `nextPrayer` (object with name, time, timeLeft)
-- **Features**: Prayer name in Arabic, countdown timer, Islamic styling
+## Screen-Based Organization
 
-### PrayerTimesPreview
-- **Purpose**: Quick overview of all daily prayer times
-- **Props**: `prayerTimes` (object), `onViewAll` (function)
-- **Features**: Grid layout, "View All" button, Arabic prayer names
+### 🏠 Home Screen (`/home`)
+- **HomeHeader.js** - App header with title and subtitle
+- **NextPrayerCard.js** - Shows next prayer time with countdown
+- **PrayerTimesPreview.js** - Quick preview of all prayer times
+- **FeatureCard.js** - Navigation cards for app features
+- **IslamicQuote.js** - Display random Islamic quotes
 
-### FeatureCard
-- **Purpose**: Navigation cards for main app features
-- **Props**: `icon`, `title`, `description`, `onPress`, `gradient`
-- **Features**: Icon display, gradient backgrounds, touchable
+### 🕌 Prayer Times Screen (`/prayer-times`)
+- **PrayerCard.js** - Individual prayer time display card
+- **LocationInfo.js** - Current location information
+- **DateNavigation.js** - Date picker and navigation controls
 
-### IslamicQuote
-- **Purpose**: Displays Quranic verses or Islamic quotes
-- **Props**: `quote`, `source`
-- **Features**: Beautiful typography, gradient background, centered layout
+### 🧭 Qibla Screen (`/qibla`)
+- **QiblaHeader.js** - Qibla direction header with info
+- **CompassRose.js** - SVG compass with direction indicators
+- **CalibrationButton.js** - Compass calibration controls
+- **QiblaInstructions.js** - Usage instructions card
+
+### 📖 Quran Screen (`/quran`)
+- **QuranTabButton.js** - Tab navigation buttons (Surahs/Juz/Pages)
+- **SurahCard.js** - Individual surah display card
+- **QuranSearchBar.js** - Search functionality for surahs
+- **JuzCard.js** - Juz (chapter) display card
+- **PageCard.js** - Quran page navigation card
+
+### 🔄 Shared Components (`/shared`)
+- **LoadingScreen.js** - Loading screen with Islamic styling
 
 ## Usage
 
+Import components using the organized structure:
+
 ```javascript
-import { 
+// Import from main index (recommended)
+import {
   HomeHeader,
-  NextPrayerCard,
-  PrayerTimesPreview,
-  FeatureCard,
-  IslamicQuote 
+  NextPrayerCard, 
+  PrayerCard,
+  QiblaHeader,
+  LoadingScreen
 } from '../components';
+
+// Or import specific screen components
+import { HomeHeader, NextPrayerCard } from '../components/home';
+import { PrayerCard, DateNavigation } from '../components/prayer-times';
 ```
 
-## Styling
+## Benefits
 
-Each component has its own StyleSheet that follows the app's design system using:
-- `colors` from theme constants
-- `spacing` for consistent margins/padding  
-- `borderRadius` for rounded corners
-- `shadows` for depth effects
+✅ **Better Organization** - Components grouped by functionality
+✅ **Easier Navigation** - Find components related to specific screens
+✅ **Improved Maintainability** - Clear separation of concerns
+✅ **Scalable Structure** - Easy to add new screen-specific components
+✅ **Developer Experience** - Intuitive file organization
