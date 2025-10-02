@@ -126,7 +126,12 @@ export default function QuranReaderScreen({ route, navigation }) {
   };
 
   const PageImage = ({ pageNumber }) => {
-    const imageUrl = getQuranPageUrl(pageNumber);
+    const imageSource = getQuranPageUrl(pageNumber);
+    
+    // All sources are remote URLs now (strings)
+    const imageSourceProp = { uri: imageSource };
+    
+    console.log(`Loading page ${pageNumber}:`, imageSource);
     
     return (
       <View style={styles.pageContainer}>
@@ -145,20 +150,29 @@ export default function QuranReaderScreen({ route, navigation }) {
             style={styles.imageTouchable}
           >
             <Image
-              source={{ uri: imageUrl }}
+              source={imageSourceProp}
               style={styles.pageImage}
               resizeMode="contain"
-              onLoadStart={() => setImageLoading(prev => ({ ...prev, [pageNumber]: true }))}
-              onLoadEnd={() => setImageLoading(prev => ({ ...prev, [pageNumber]: false }))}
-              onError={() => {
+              onLoadStart={() => {
+                console.log(`Started loading page ${pageNumber}`);
+                setImageLoading(prev => ({ ...prev, [pageNumber]: true }));
+              }}
+              onLoadEnd={() => {
+                console.log(`Finished loading page ${pageNumber}`);
                 setImageLoading(prev => ({ ...prev, [pageNumber]: false }));
-                Alert.alert('خطأ', 'فشل في تحميل الصفحة');
+              }}
+              onError={(error) => {
+                console.log(`Error loading page ${pageNumber}:`, error);
+                setImageLoading(prev => ({ ...prev, [pageNumber]: false }));
+                Alert.alert('خطأ', `فشل في تحميل الصفحة ${pageNumber}`);
               }}
             />
             {imageLoading[pageNumber] && (
               <View style={styles.loadingOverlay}>
                 <ActivityIndicator size="large" color={colors.primary} />
-                <Text style={styles.loadingText}>جاري تحميل الصفحة...</Text>
+                <Text style={styles.loadingText}>
+                  جاري تحميل الصفحة {pageNumber}...
+                </Text>
               </View>
             )}
           </TouchableOpacity>
