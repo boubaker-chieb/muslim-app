@@ -2,8 +2,8 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius, shadows } from '../constants/theme';
-import { prayerNames } from '../utils/prayerCalculator';
+import { colors, spacing, borderRadius, shadows } from '../../constants/theme';
+import { prayerNames } from '../../utils/prayerCalculator';
 
 const PrayerCard = ({ prayer, time, isNext, nextPrayer, onPress }) => {
   const prayerInfo = prayerNames[prayer];

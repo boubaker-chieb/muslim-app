@@ -2,7 +2,7 @@ import React from 'react';
 import { Dimensions } from 'react-native';
 import Svg, { Circle, Line, Text as SvgText, G } from 'react-native-svg';
 
-import { colors } from '../constants/theme';
+import { colors } from '../../constants/theme';
 
 const { width } = Dimensions.get('window');
 const compassSize = width * 0.8;

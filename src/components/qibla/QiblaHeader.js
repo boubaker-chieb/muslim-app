@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
-import { colors, spacing, borderRadius } from '../constants/theme';
-import { QiblaCalculator } from '../utils/qiblaCalculator';
+import { colors, spacing, borderRadius } from '../../constants/theme';
+import { QiblaCalculator } from '../../utils/qiblaCalculator';
 
 export default function QiblaHeader({ 
   qiblaBearing, 

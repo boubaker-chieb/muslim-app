@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 
-import { colors, spacing, borderRadius } from '../constants/theme';
+import { colors, spacing, borderRadius } from '../../constants/theme';
 
 export default function QuranTabButton({ id, title, icon, isActive, onPress }) {
   return (

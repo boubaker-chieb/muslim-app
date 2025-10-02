@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing } from '../constants/theme';
+import { colors, spacing } from '../../constants/theme';
 
 const LoadingScreen = ({ message = "جاري التحميل..." }) => {
   return (

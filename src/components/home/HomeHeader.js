@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { colors, spacing } from '../constants/theme';
+import { colors, spacing } from '../../constants/theme';
 
 const { height } = Dimensions.get('window');
 

@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius } from '../constants/theme';
-import { prayerNames } from '../utils/prayerCalculator';
+import { colors, spacing, borderRadius } from '../../constants/theme';
+import { prayerNames } from '../../utils/prayerCalculator';
 
 const PrayerTimesPreview = ({ prayerTimes, onViewAll }) => {
   if (!prayerTimes) return null;

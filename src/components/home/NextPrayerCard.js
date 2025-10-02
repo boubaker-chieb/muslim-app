@@ -2,8 +2,8 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius, shadows } from '../constants/theme';
-import { prayerNames } from '../utils/prayerCalculator';
+import { colors, spacing, borderRadius, shadows } from '../../constants/theme';
+import { prayerNames } from '../../utils/prayerCalculator';
 
 const NextPrayerCard = ({ nextPrayer }) => {
   if (!nextPrayer) return null;

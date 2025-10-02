@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius, shadows } from '../constants/theme';
+import { colors, spacing, borderRadius, shadows } from '../../constants/theme';
 import moment from 'moment';
 
 const DateNavigation = ({ selectedDate, onDateChange, onGoToToday }) => {
